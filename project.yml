@@ -1,0 +1,80 @@
+name: macCalendarWidget
+options:
+  bundleIdPrefix: com.zinovevvv
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+schemes:
+  macCalendarWidget:
+    build:
+      targets:
+        macCalendarWidget: all
+        macCalendarWidgetWidgetExtension: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  macCalendarWidget:
+    type: application
+    platform: macOS
+    sources:
+      - path: macCalendarWidget
+    info:
+      path: macCalendarWidget/Info.plist
+      properties:
+        CFBundleDisplayName: macCalendarWidget
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zinovevvv.macCalendarWidget
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ZSS72DMBEZ
+        CODE_SIGN_ENTITLEMENTS: macCalendarWidget/macCalendarWidget.entitlements
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - target: macCalendarWidgetWidgetExtension
+        embed: true
+      - sdk: WidgetKit.framework
+
+  macCalendarWidgetWidgetExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: macCalendarWidgetWidgetExtension
+    info:
+      path: macCalendarWidgetWidgetExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Three Month Calendar
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zinovevvv.macCalendarWidget.widgetExtension
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ZSS72DMBEZ
+        CODE_SIGN_ENTITLEMENTS: macCalendarWidgetWidgetExtension/macCalendarWidgetWidgetExtension.entitlements
+        ENABLE_PREVIEWS: YES
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
