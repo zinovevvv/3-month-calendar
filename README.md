@@ -34,12 +34,46 @@ Hence this MVP: a compact macOS widget that fits in one medium slot and immediat
 
 ## Скриншот
 
+![macCalendarWidget](screenshots/widget-preview.png)
+
 Виджет появляется в Notification Center / на рабочем столе (macOS 14+):
 
 - Левая колонка — прошлый месяц (приглушённый)
 - Центральная — текущий месяц (акцентный цвет, жирный заголовок)
 - Правая колонка — следующий месяц (приглушённый)
 - Сегодня выделен кружком системного акцентного цвета
+
+---
+
+## Быстрая установка (без Xcode) / Quick install (no Xcode needed)
+
+> **RU:** Если не хочется собирать самому — скачайте готовый `.zip` из раздела [Releases](https://github.com/zinovevvv/macCalendarWidget/releases/latest).
+>
+> **EN:** If you don't want to build from source — download the pre-built `.zip` from [Releases](https://github.com/zinovevvv/macCalendarWidget/releases/latest).
+
+**RU — Шаги:**
+
+1. Скачать `macCalendarWidget.zip` из Releases и распаковать
+2. Открыть Terminal в папке с `macCalendarWidget.app`
+3. Запустить скрипт установки:
+   ```bash
+   bash install.sh
+   ```
+4. Если macOS заблокировал запуск → **правый клик на app → Открыть → Открыть**
+5. В меню-баре кликнуть на часы → **Edit Widgets** → найти **Three Month Calendar** → добавить (Medium)
+
+**EN — Steps:**
+
+1. Download `macCalendarWidget.zip` from Releases and unzip it
+2. Open Terminal in the folder containing `macCalendarWidget.app`
+3. Run the install script:
+   ```bash
+   bash install.sh
+   ```
+4. If macOS blocks launch → **right-click the app → Open → Open**
+5. Click the clock in the menu bar → **Edit Widgets** → find **Three Month Calendar** → add it (Medium)
+
+> **Note / Примечание:** The app is signed with a personal development certificate, not a paid Developer ID. macOS may show a Gatekeeper warning on first launch — this is expected. Right-click → Open bypasses it. No personal data is collected; the widget only reads the system calendar locale (no calendar events, no permissions requested).
 
 ---
 
