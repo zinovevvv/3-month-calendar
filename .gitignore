@@ -4,6 +4,7 @@ macCalendarWidget.xcodeproj/
 # Xcode build artifacts
 DerivedData/
 build/
+dist/
 *.xcuserstate
 *.xcuserdatad/
 xcuserdata/

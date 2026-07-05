@@ -54,26 +54,44 @@ Hence this MVP: a compact macOS widget that fits in one medium slot and immediat
 **RU — Шаги:**
 
 1. Скачать `macCalendarWidget.zip` из Releases и распаковать
-2. Открыть Terminal в папке с `macCalendarWidget.app`
-3. Запустить скрипт установки:
-   ```bash
-   bash install.sh
-   ```
-4. Если macOS заблокировал запуск → **правый клик на app → Открыть → Открыть**
+2. Открыть распакованную папку `macCalendarWidget`
+3. Дважды кликнуть `Install.command`
+4. Если macOS спросит подтверждение → нажать **Open / Открыть**
 5. В меню-баре кликнуть на часы → **Edit Widgets** → найти **Three Month Calendar** → добавить (Medium)
+
+Если double-click не сработал, можно установить через Terminal из распакованной папки:
+
+```bash
+./install.sh
+```
+
+Или так:
+
+```bash
+zsh install.sh
+```
 
 **EN — Steps:**
 
 1. Download `macCalendarWidget.zip` from Releases and unzip it
-2. Open Terminal in the folder containing `macCalendarWidget.app`
-3. Run the install script:
-   ```bash
-   bash install.sh
-   ```
-4. If macOS blocks launch → **right-click the app → Open → Open**
+2. Open the extracted `macCalendarWidget` folder
+3. Double-click `Install.command`
+4. If macOS asks for confirmation → click **Open**
 5. Click the clock in the menu bar → **Edit Widgets** → find **Three Month Calendar** → add it (Medium)
 
-> **Note / Примечание:** The app is signed with a personal development certificate, not a paid Developer ID. macOS may show a Gatekeeper warning on first launch — this is expected. Right-click → Open bypasses it. No personal data is collected; the widget only reads the system calendar locale (no calendar events, no permissions requested).
+If double-click does not work, install from Terminal inside the extracted folder:
+
+```bash
+./install.sh
+```
+
+Or:
+
+```bash
+zsh install.sh
+```
+
+> **Note / Примечание:** The app is signed with a personal development certificate, not a paid Developer ID. macOS may show a Gatekeeper warning on first launch — this is expected. `Install.command` removes the quarantine flag for the extracted release folder before copying the app to `/Applications`. No personal data is collected; the widget only reads the system calendar locale (no calendar events, no permissions requested).
 
 ---
 
@@ -213,6 +231,31 @@ open /Applications/macCalendarWidget.app
 1. Кликнуть на **часы** в правом верхнем углу menubar → **Edit Widgets**
 2. Или: правый клик на рабочем столе → **Edit Widgets**
 3. Найти **Three Month Calendar** → добавить, выбрать размер **Medium**
+
+---
+
+## Упаковка релиза / Release packaging
+
+Чтобы инструкция и zip всегда совпадали, собирайте релизный архив через `package-release.sh`. Он кладёт в архив:
+
+- `macCalendarWidget.app`
+- `Install.command` для установки двойным кликом
+- `install.sh` для установки из Terminal
+
+Пример после сборки в Xcode:
+
+```bash
+APP_SRC=$(find ~/Library/Developer/Xcode/DerivedData -name "macCalendarWidget.app" -path "*/Debug/*" | grep -v Index | head -1)
+./package-release.sh "$APP_SRC"
+```
+
+Готовый архив появится здесь:
+
+```bash
+dist/macCalendarWidget.zip
+```
+
+Загружайте именно этот zip в GitHub Releases.
 
 ---
 
