@@ -47,9 +47,9 @@ Hence this MVP: a compact macOS widget that fits in one medium slot and immediat
 
 ## Быстрая установка (без Xcode) / Quick install (no Xcode needed)
 
-> **RU:** Если не хочется собирать самому — скачайте готовый `.zip` из раздела [Releases](https://github.com/zinovevvv/macCalendarWidget/releases/latest).
+> **RU:** Если не хочется собирать самому — скачайте готовый `.zip` из раздела [Releases](https://github.com/zinovevvv/3-month-calendar/releases/latest).
 >
-> **EN:** If you don't want to build from source — download the pre-built `.zip` from [Releases](https://github.com/zinovevvv/macCalendarWidget/releases/latest).
+> **EN:** If you don't want to build from source — download the pre-built `.zip` from [Releases](https://github.com/zinovevvv/3-month-calendar/releases/latest).
 
 **RU — Шаги:**
 
@@ -137,8 +137,8 @@ macCalendarWidget/
 ### 1. Клонировать репозиторий
 
 ```bash
-git clone <ваш-репо-url>
-cd macCalendarWidget
+git clone https://github.com/zinovevvv/3-month-calendar.git
+cd 3-month-calendar
 ```
 
 ### 2. Установить зависимости
